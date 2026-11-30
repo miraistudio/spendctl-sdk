@@ -49,6 +49,10 @@ with httpx_client(agent="researcher") as http:  # same env vars; requests_sessio
 
 Signing happens in the sidecar you run, against a wallet you own — a Coinbase CDP server wallet or your own key. spendctl never holds keys or funds.
 
+## Guarantees you can run
+
+The sidecar is proprietary, so what it promises cannot be checked by reading its code. [`examples/guarantees`](examples/guarantees) runs three rows of its "What is guaranteed" table on your machine, against the packages published on npm and a mock facilitator: a ×10 price jump is held for approval, twelve simultaneous requests cannot overspend a budget, and a seller that raises its price step by step is stopped by its `endpointBudget`.
+
 ## Wire protocol
 
 The clients are small because the protocol is small. Anyone can write one in another language from this table.

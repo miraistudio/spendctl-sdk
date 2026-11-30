@@ -1,0 +1,18 @@
+{
+  "name": "spendctl-guarantees",
+  "private": true,
+  "type": "module",
+  "description": "Runs three of spendctl's guarantee scenarios on your machine against the packages published on npm.",
+  "scripts": {
+    "start": "node run.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@spendctl/core": "0.10.0",
+    "@spendctl/mock": "0.10.0",
+    "@spendctl/proxy": "0.10.0",
+    "viem": "2.57.11"
+  }
+}
