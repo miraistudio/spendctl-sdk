@@ -6,7 +6,7 @@ spendctl is the spend-policy control plane for AI agents: budgets, approvals, re
 
 This repository holds the thin clients that talk to that sidecar. They are Apache-2.0 and expose only the wire protocol. The sidecar, CLI and MCP server themselves are proprietary and ship on npm as `spendctl`; their docs live at <https://spendctl.dev/docs/>.
 
-**Status:** `@spendctl/client` is on npm (`npm i @spendctl/client`); `spendctl-sdk` for Python is on PyPI (`pip install spendctl-sdk`). The sidecar they talk to ships as `spendctl` on npm; the hosted control plane is in development, with founding pre-orders open at <https://spendctl.dev>.
+**Status:** `@spendctl/client` is on npm (`npm i @spendctl/client`); `spendctl-sdk` for Python is on PyPI (`pip install spendctl-sdk`). The sidecar they talk to ships as `spendctl` on npm; the hosted control plane is in development, and Pro and Team can be purchased at the founding price at <https://spendctl.dev>.
 
 ## Packages
 
@@ -48,6 +48,10 @@ with httpx_client(agent="researcher") as http:  # same env vars; requests_sessio
 ```
 
 Signing happens in the sidecar you run, against a wallet you own — a Coinbase CDP server wallet or your own key. spendctl never holds keys or funds.
+
+## Guarantees you can run
+
+The sidecar is proprietary, so what it promises cannot be checked by reading its code. [`examples/guarantees`](examples/guarantees) runs three rows of its "What is guaranteed" table on your machine, against the packages published on npm and a mock facilitator: a ×10 price jump is held for approval, twelve simultaneous requests cannot overspend a budget, and a seller that raises its price step by step is stopped by its `endpointBudget`.
 
 ## Wire protocol
 
