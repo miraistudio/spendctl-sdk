@@ -1,4 +1,4 @@
-// Runs three rows of spendctl's "What is guaranteed" table on this machine.
+// Runs four rows of spendctl's "What is guaranteed" table on this machine.
 //
 // Everything is local: the sidecar from the packages published on npm, sellers that answer 402
 // and change their price, and a mock facilitator that checks every EIP-712 signature the sidecar
@@ -59,7 +59,7 @@ async function world({ policyText, sellers }) {
     /** What the sidecar's own ledger counts against the agent's budgets, in micro-dollars. */
     spent: () => ledger.spentSince(AGENT, 0),
     /** A request from the agent, sent through the sidecar. */
-    call: (url) => fetch(`${running.url}/${url}`, { headers: { "x-spendctl-agent": AGENT } }),
+    call: (url, headers = {}) => fetch(`${running.url}/${url}`, { headers: { "x-spendctl-agent": AGENT, ...headers } }),
     async close() {
       await Promise.all(servers.map((server) => server.close()));
       ledger.close();
@@ -91,6 +91,53 @@ const scenarios = [
           w.settlements.map((s) => s.amount),
           ["10000"],
         );
+      } finally {
+        await w.close();
+      }
+    },
+  },
+  {
+    id: "S10",
+    rule: "A retried request with the same Idempotency-Key is not paid twice.",
+    setup:
+      "roomy budget, $0.01 a call; five requests with one key at the same moment, a retry, a new key, then three without a key",
+    async run(say) {
+      const w = await world({
+        policyText: policy('budget: { daily: "1.00" }'),
+        sellers: { weather: [{ path: "/weather", price: "0.01" }] },
+      });
+      try {
+        const url = `${w.urls.weather}/weather?city=Tokyo`;
+        const key = (value) => ({ "idempotency-key": value });
+        const burst = await Promise.all(Array.from({ length: 5 }, () => w.call(url, key("order-42"))));
+        const paid = burst.filter((response) => response.status === 200).length;
+        const duplicates = burst.filter((response) => response.status === 409);
+        const codes = await Promise.all(duplicates.map(async (response) => (await response.json()).reasons?.[0]?.code));
+        say(
+          `five at once, one key -> 200 x${paid}, 409 x${duplicates.length} (${codes[0]}); settled ${w.settlements.length}`,
+        );
+        const settledAfterBurst = w.settlements.length;
+        const retry = await w.call(url, key("order-42"));
+        const fresh = await w.call(url, key("order-43"));
+        say(`retry with that key -> ${retry.status}; a new key -> ${fresh.status}; settled ${w.settlements.length}`);
+        const settledWithKeys = w.settlements.length;
+        // The contrast: without a key the sidecar has nothing to tell the requests apart by, so each is a purchase.
+        const bare = await Promise.all(Array.from({ length: 3 }, () => w.call(url)));
+        say(
+          `three at once, no key -> ${bare.map((response) => response.status).join(", ")}; settled ${w.settlements.length} (no key, no deduplication)`,
+        );
+        assert.equal(paid, 1);
+        assert.equal(duplicates.length, 4);
+        assert.deepEqual([...new Set(codes)], ["duplicate_request"]);
+        assert.equal(settledAfterBurst, 1);
+        assert.equal(retry.status, 409);
+        assert.equal(fresh.status, 200);
+        assert.equal(settledWithKeys, 2);
+        assert.deepEqual(
+          bare.map((response) => response.status),
+          [200, 200, 200],
+        );
+        assert.equal(w.settlements.length, 5);
       } finally {
         await w.close();
       }
