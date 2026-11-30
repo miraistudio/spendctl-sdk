@@ -51,7 +51,7 @@ Signing happens in the sidecar you run, against a wallet you own — a Coinbase 
 
 ## Guarantees you can run
 
-The sidecar is proprietary, so what it promises cannot be checked by reading its code. [`examples/guarantees`](examples/guarantees) runs three rows of its "What is guaranteed" table on your machine, against the packages published on npm and a mock facilitator: a ×10 price jump is held for approval, twelve simultaneous requests cannot overspend a budget, and a seller that raises its price step by step is stopped by its `endpointBudget`.
+The sidecar is proprietary, so what it promises cannot be checked by reading its code. [`examples/guarantees`](examples/guarantees) runs four rows of its "What is guaranteed" table on your machine, against the packages published on npm and a mock facilitator: a ×10 price jump is held for approval, one `Idempotency-Key` is paid once even when five requests carry it at the same moment, twelve simultaneous requests cannot overspend a budget, and a seller that raises its price step by step is stopped by its `endpointBudget`.
 
 ## Wire protocol
 
