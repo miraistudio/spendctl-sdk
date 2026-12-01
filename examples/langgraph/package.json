@@ -1,0 +1,24 @@
+{
+  "name": "spendctl-example-langgraph",
+  "private": true,
+  "type": "module",
+  "description": "LangGraph (JS) with two tools backed by the spendctl sidecar: a paid fetch and a budget check.",
+  "scripts": {
+    "start": "node --experimental-strip-types index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@langchain/anthropic": "1.6.0",
+    "@langchain/core": "1.3.0",
+    "@langchain/langgraph": "1.5.2",
+    "@spendctl/client": "^0.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "7.0.2"
+  }
+}

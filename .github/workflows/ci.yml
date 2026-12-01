@@ -69,6 +69,24 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm start
 
+  # examples/: one-file agents for three frameworks. Type-checked against the pinned framework
+  # versions; not run, because that needs a model API key.
+  agent-examples:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        example: [claude-agent-sdk, openai-agents, langgraph]
+    defaults:
+      run:
+        working-directory: examples/${{ matrix.example }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+
   # packages/python: spendctl-sdk on PyPI. Same fake-sidecar rule: no network, no wallet.
   python:
     runs-on: ubuntu-latest

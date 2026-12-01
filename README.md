@@ -53,6 +53,10 @@ Signing happens in the sidecar you run, against a wallet you own — a Coinbase 
 
 The sidecar is proprietary, so what it promises cannot be checked by reading its code. [`examples/guarantees`](examples/guarantees) runs four rows of its "What is guaranteed" table on your machine, against the packages published on npm and a mock facilitator: a ×10 price jump is held for approval, one `Idempotency-Key` is paid once even when five requests carry it at the same moment, twelve simultaneous requests cannot overspend a budget, and a seller that raises its price step by step is stopped by its `endpointBudget`.
 
+## Examples
+
+[`examples/`](examples) has one-file agents for the Claude Agent SDK, the OpenAI Agents SDK and LangGraph. Each gives the agent a tool that goes through the sidecar, so the model never holds a key and a refusal comes back as text it can act on.
+
 ## Wire protocol
 
 The clients are small because the protocol is small. Anyone can write one in another language from this table.

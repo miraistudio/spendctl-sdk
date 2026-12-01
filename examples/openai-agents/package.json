@@ -1,0 +1,22 @@
+{
+  "name": "spendctl-example-openai-agents",
+  "private": true,
+  "type": "module",
+  "description": "OpenAI Agents SDK with a function tool that fetches through the spendctl sidecar.",
+  "scripts": {
+    "start": "node --experimental-strip-types index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@openai/agents": "0.21.0",
+    "@spendctl/client": "^0.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "typescript": "7.0.2"
+  }
+}
