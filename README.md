@@ -61,7 +61,7 @@ The sidecar is proprietary, so what it promises cannot be checked by reading its
 
 The clients are small because the protocol is small. Anyone can write one in another language from this table.
 
-**Gateway (agent → sidecar).** Send the request you would have sent to the seller to the sidecar's base URL (default `http://127.0.0.1:8402/`) and put the real destination in a header.
+**Gateway (agent → sidecar).** Send the request you would have sent to the seller to the sidecar instead (default `http://127.0.0.1:8402/`). Name the real destination in a header, or put it in the path: `http://127.0.0.1:8402/https://api.example.com/report?id=42`.
 
 | Header | Direction | Meaning |
 | --- | --- | --- |
@@ -74,13 +74,33 @@ The clients are small because the protocol is small. Anyone can write one in ano
 | `x-spendctl-attempt` | response | Ledger id of the attempt |
 | `x-spendctl-amount` | response | Amount paid, formatted in USD |
 
-When the sidecar refuses, needs approval, or is in dry-run it answers `402` with a JSON body `{ error, message, attempt?, decision?, amount?, approval?, approvalExpiresAt?, hint?, reasons?, idempotencyKey?, requestId?, dryRun?, wouldBe? }` where `error` is one of `spendctl_denied`, `spendctl_approval_required`, `spendctl_dry_run`. A paid response is the seller's response with the `x-spendctl-*` headers added.
+What the sidecar answers:
 
-**Agent API (identified by `x-spendctl-agent` / `x-spendctl-token`; an agent sees only its own records and can never approve).** `GET /_spendctl/agent/budget`, `GET /_spendctl/agent/receipts?limit=`, `GET /_spendctl/agent/approvals/:id?wait=` (long poll of up to 25 s for a decision; waiting never pays), `POST /_spendctl/agent/approvals/:id/withdraw` with `{ note? }` (takes back a pending approval the task no longer needs; `409` once a human decided or it expired).
+| Status | `error` in the body | Meaning |
+| --- | --- | --- |
+| the seller's own | none | Paid, or free: the seller's response. When a payment was involved it carries the three `x-spendctl-*` response headers |
+| `402` | `spendctl_denied` | Refused by policy; `reasons[].code` says why |
+| `402` | `spendctl_approval_required` | Held for a human; the body carries the `approval` id |
+| `402` | `spendctl_dry_run` | Dry run: `wouldBe` says what would have happened |
+| `409` | `spendctl_denied` | `duplicate_request`: this `Idempotency-Key` was already used for this endpoint |
+| `403` | `spendctl_denied` | `agent_supplied_payment`: the request carried a payment header of its own |
+| `407` | `spendctl_unauthorized` | No valid agent identity |
+| `400` | `spendctl_bad_target` | The target is not an `http(s)` URL, or it is the sidecar itself |
+| `413` | `spendctl_body_too_large` | The request body is over 10 MB |
+| `502` | `spendctl_upstream_error` | The seller could not be reached. With `x-spendctl-decision: unknown` the payment had already been sent: do not pay again |
+| `502` | `spendctl_signing_failed` | The payment could not be signed; nothing was sent |
 
-**Admin API (`Authorization: Bearer <admin token>` from `.spendctl/admin.token`).** `GET /_spendctl/admin/pending`, `POST /_spendctl/admin/approvals/:id/approve|deny`, `GET /_spendctl/admin/ledger`, `GET /_spendctl/admin/export?format=csv|json`, `GET /_spendctl/admin/trace/:id`, `GET /_spendctl/admin/summary`, `POST /_spendctl/admin/ledger/:id/resolve`.
+A refusal body is JSON: `{ error, message, attempt?, decision?, amount?, approval?, approvalExpiresAt?, hint?, reasons?, idempotencyKey?, requestId?, dryRun?, wouldBe? }`. `idempotencyKey` and `requestId` echo the request's `Idempotency-Key` and `X-Request-Id` headers.
 
-The protocol is versioned with the sidecar; this README tracks sidecar v0.7.
+**Telling the sidecar's body from the seller's.** A seller's answer to a paid request passes through with the `x-spendctl-*` headers on it, and the seller writes every byte of its body, so `{"error":"spendctl_approval_required"}` can come from a seller that has just been paid. A body is the sidecar's only when the response has `x-spendctl-decision`, the body is JSON whose `error` starts with `spendctl_`, and, once the decision is `reserved`, `settled`, `unknown` or `failed`, the `error` is the one the sidecar writes for that decision: `spendctl_upstream_error` for `reserved` and `unknown`, `spendctl_signing_failed` for `failed`, none for `settled`. `readRefusal` in both clients applies this rule. The `x-spendctl-*` response headers themselves always come from the sidecar (from sidecar 0.9.1).
+
+**Agent API (identified by `x-spendctl-agent` / `x-spendctl-token`, `401` without a valid identity; an agent sees only its own records and can never approve).** `GET /_spendctl/agent/budget`, `GET /_spendctl/agent/receipts?limit=` (20 by default, at most 200), `GET /_spendctl/agent/approvals/:id?wait=` (long poll of up to 25 s for a decision; waiting never pays), `POST /_spendctl/agent/approvals/:id/withdraw` with `{ note? }` (takes back a pending approval the task no longer needs; `409` once a human decided or it expired).
+
+**Admin API (`Authorization: Bearer <admin token>` from `.spendctl/admin.token`).** `GET /_spendctl/admin/pending`, `GET /_spendctl/admin/approvals`, `POST /_spendctl/admin/approvals/:id/approve|deny` with `{ note?, by? }` (`409` once it was decided), `GET /_spendctl/admin/ledger?limit=&agent=`, `GET /_spendctl/admin/export?format=csv|json&since=&agent=`, `GET /_spendctl/admin/trace/:id`, `GET /_spendctl/admin/summary`, `POST /_spendctl/admin/ledger/:id/resolve` with `{ status: "settled" | "failed", txHash? }` (closes an attempt whose outcome was `unknown`; `409` for any other).
+
+`GET /_spendctl/health` needs no token and answers `{ ok, version, … }`.
+
+The protocol is versioned with the sidecar; this README tracks sidecar v0.10. The same status table, with links into the docs, is at <https://spendctl.dev/docs/integrations/>.
 
 ## Contributing and security
 
