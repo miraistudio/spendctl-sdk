@@ -16,7 +16,7 @@ Docs: <https://spendctl.dev/docs/quickstart/>.
 ## Claude Code
 
 ```sh
-claude plugin marketplace add miraistudio/spendctl-sdk
+claude plugin marketplace add spendctl/spendctl-sdk
 claude plugin install spendctl@spendctl
 ```
 
@@ -24,7 +24,7 @@ Claude Code asks for the agent name (as defined under `agents:` in `spendctl.yam
 
 ## Cursor
 
-Add the repository as a marketplace (Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo, `https://github.com/miraistudio/spendctl-sdk`) and install `spendctl`, or copy this directory to `~/.cursor/plugins/local/spendctl` and reload. Set the variables `SPENDCTL_AGENT` (default `researcher`) and `SPENDCTL_URL` (default `http://127.0.0.1:8402`).
+Add the repository as a marketplace (Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo, `https://github.com/spendctl/spendctl-sdk`) and install `spendctl`, or copy this directory to `~/.cursor/plugins/local/spendctl` and reload. Set the variables `SPENDCTL_AGENT` (default `researcher`) and `SPENDCTL_URL` (default `http://127.0.0.1:8402`).
 
 ## Layout
 

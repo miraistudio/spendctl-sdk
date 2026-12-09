@@ -10,7 +10,7 @@ Thin wrappers that connect an agent client to spendctl. Each directory is one pl
 The repository root is the marketplace for both: `.claude-plugin/marketplace.json` (Claude Code) and `.cursor-plugin/marketplace.json` (Cursor).
 
 ```sh
-claude plugin marketplace add miraistudio/spendctl-sdk
+claude plugin marketplace add spendctl/spendctl-sdk
 claude plugin install spendctl-sandbox@spendctl     # try it: no sidecar, no funds
 claude plugin install spendctl@spendctl             # the real thing, against your sidecar
 ```

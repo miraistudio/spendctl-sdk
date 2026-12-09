@@ -42,11 +42,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/miraistudio/spendctl-sdk.git",
+    "url": "git+https://github.com/spendctl/spendctl-sdk.git",
     "directory": "packages/client"
   },
   "homepage": "https://spendctl.dev",
   "bugs": {
-    "url": "https://github.com/miraistudio/spendctl-sdk/issues"
+    "url": "https://github.com/spendctl/spendctl-sdk/issues"
   }
 }
