@@ -16,7 +16,7 @@ This folder lets you check four of the rows yourself. One script starts the side
 Node.js 22.13 or newer.
 
 ```sh
-git clone https://github.com/miraistudio/spendctl-sdk
+git clone https://github.com/spendctl/spendctl-sdk
 cd spendctl-sdk/examples/guarantees
 npm ci
 npm start

@@ -38,9 +38,9 @@ requests = ["requests>=2.31"]
 [project.urls]
 Homepage = "https://spendctl.dev"
 Documentation = "https://spendctl.dev/docs/integrations/"
-Source = "https://github.com/miraistudio/spendctl-sdk"
-Changelog = "https://github.com/miraistudio/spendctl-sdk/blob/main/packages/python/CHANGELOG.md"
-Issues = "https://github.com/miraistudio/spendctl-sdk/issues"
+Source = "https://github.com/spendctl/spendctl-sdk"
+Changelog = "https://github.com/spendctl/spendctl-sdk/blob/main/packages/python/CHANGELOG.md"
+Issues = "https://github.com/spendctl/spendctl-sdk/issues"
 
 [dependency-groups]
 dev = [

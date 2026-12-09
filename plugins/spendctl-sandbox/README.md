@@ -7,7 +7,7 @@ Tools: `sandbox_create`, `sandbox_pay`, `await_approval`, `withdraw_approval`, `
 ## Claude Code
 
 ```sh
-claude plugin marketplace add miraistudio/spendctl-sdk
+claude plugin marketplace add spendctl/spendctl-sdk
 claude plugin install spendctl-sandbox@spendctl
 ```
 
@@ -15,7 +15,7 @@ Then ask: "Create a spendctl sandbox with the approvals preset and show me a hel
 
 ## Cursor
 
-Add the repository as a marketplace (Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo, `https://github.com/miraistudio/spendctl-sdk`) and install `spendctl-sandbox`, or copy this directory to `~/.cursor/plugins/local/spendctl-sandbox` and reload. The MCP server needs no variables.
+Add the repository as a marketplace (Dashboard → Plugins & MCPs → Add Marketplace → Import from Repo, `https://github.com/spendctl/spendctl-sdk`) and install `spendctl-sandbox`, or copy this directory to `~/.cursor/plugins/local/spendctl-sandbox` and reload. The MCP server needs no variables.
 
 ## Layout
 

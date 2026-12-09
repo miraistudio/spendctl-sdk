@@ -21,7 +21,7 @@ This repository holds the thin clients that talk to that sidecar. They are Apach
 The repository is also a plugin marketplace for Claude Code and Cursor (`plugins/`): `spendctl-sandbox` connects to the login-free sandbox, `spendctl` to the sidecar you run.
 
 ```sh
-claude plugin marketplace add miraistudio/spendctl-sdk
+claude plugin marketplace add spendctl/spendctl-sdk
 claude plugin install spendctl-sandbox@spendctl
 ```
 

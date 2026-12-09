@@ -110,4 +110,4 @@ The client is small because the protocol is small; it is documented in the repos
 
 ## Licence
 
-Apache-2.0. Source and issues: <https://github.com/miraistudio/spendctl-sdk>. "spendctl" is a trademark of Mirai Studio, Inc.; the licence does not cover the name.
+Apache-2.0. Source and issues: <https://github.com/spendctl/spendctl-sdk>. "spendctl" is a trademark of Mirai Studio, Inc.; the licence does not cover the name.

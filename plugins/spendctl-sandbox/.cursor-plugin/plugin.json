@@ -7,7 +7,7 @@
     "email": "security@spendctl.dev"
   },
   "homepage": "https://spendctl.dev/docs/sandbox/",
-  "repository": "https://github.com/miraistudio/spendctl-sdk",
+  "repository": "https://github.com/spendctl/spendctl-sdk",
   "license": "Apache-2.0",
   "keywords": ["payments", "x402", "mpp", "agents", "budget", "approvals", "sandbox", "mcp"],
   "logo": "logo.png"
